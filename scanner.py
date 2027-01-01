@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Web Vulnerability Scanner CLI v2.0
+RASK CLI v2.0
 For authorized penetration testing only.
 Compatible with Kali Linux / Windows 11
 """
@@ -26,7 +26,7 @@ from modules.jwt_scanner import JWTScanner
 
 BANNER = r"""
 ╔══════════════════════════════════════════════════════╗
-║              Web Vulnerability Scanner                ║
+║                        RASK                           ║
 ║                     v2.0                              ║
 ║   Modules: XSS | SQLi | CMDi | LFI | Recon | JWT    ║
 ║          Exposed Files & Configuration                ║
@@ -36,7 +36,7 @@ BANNER = r"""
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description='Web Vulnerability Scanner v2.0 - Authorized pentesting only',
+        description='RASK - Authorized security testing only',
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:

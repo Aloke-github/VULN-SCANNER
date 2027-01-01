@@ -1,9 +1,9 @@
 #!/bin/bash
-# Vuln Scanner v2.0 - Kali Linux Setup Script
+# RASK v2.0 - Kali Linux Setup Script
 
 echo ""
 echo "╔═══════════════════════════════════════════╗"
-echo "║     Web Vulnerability Scanner v2.0        ║"
+echo "║               RASK v2.0                   ║"
 echo "║           Setup Script for Kali           ║"
 echo "╚═══════════════════════════════════════════╝"
 echo ""
