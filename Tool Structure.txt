@@ -1,4 +1,4 @@
-vuln-scanner/
+RASK/
 ├── modules/
 │   ├── api_scanner.py          # NEW - API testing (BOLA, rate limiting, etc.)
 │   ├── cors_scanner.py         # NEW - CORS misconfiguration

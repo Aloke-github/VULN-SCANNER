@@ -1,56 +1,58 @@
+# RASK — Rapid Attack Surface Keeper
 
+**Find the risk before they do.**
 
-> **Scanner of the Thousand and One Vulnerabilities**  
-> 👤 **Author:** @alok.t.r
+RASK is an open-source Windows desktop security-assessment and findings-management project for explicitly authorized environments. It combines a local workspace, scoped assessment profiles, risk review, and reporting. The project is maintained by Aloke-github and released under the MIT license.
 
----
+## Current development version
 
-## 🎯 Features
+**v0.3.0 — Obsidian Surface**
 
-| Category | Modules | Description |
-|----------|---------|-------------|
-| **Core** | ✅ XSS | Reflected, Stored, DOM-based, Blind XSS |
-| | ✅ SQLi | Error-based, Blind, Time-based, NoSQL Injection |
-| | ✅ CMDi | Blind, Time-based, Error-based Command Injection |
-| | ✅ LFI/RFI | Path Traversal, PHP Wrappers, Null Byte |
-| | ✅ Recon | Subdomain Enumeration, Tech Detection, WAF Detection |
-| | ✅ JWT | Weak Secret, alg=none, KID Injection, JWK/JKU |
-| | ✅ Exposed | .git, .env, Backups, Configs, Shells, Logs |
-| **Advanced** | ✅ API | BOLA, Rate Limiting, Mass Assignment, Excessive Data |
-| | ✅ CORS | Origin Reflection, Wildcard + Credentials, Preflight |
-| | ✅ SSRF | Cloud Metadata, Internal Network, File Protocol |
-| | ✅ Secrets | AWS Keys, JWT, API Keys, Passwords in JS/Config |
-| | ✅ GraphQL | Introspection, Schema Disclosure, Unauthorized Queries |
-| | ✅ Headers | CSP, HSTS, XFO, Cookies, Server Info Disclosure |
-| **Latest** | ✅ SSTI | Jinja2, Twig, FreeMarker, ERB, Velocity, Smarty |
-| | ✅ Upload | Dangerous Extensions, Double Extensions, SVG XSS |
-| | ✅ JS Analysis | Endpoint Extraction, Secret Discovery in JavaScript |
-| | ✅ IDOR | Sequential IDs, Parameter Manipulation, UUID Testing |
+- Windows 11 desktop application built with Electron, React, and TypeScript.
+- Pure-black, white and red interface with a rotating geographical globe.
+- All-in-one surface profile: one bounded HTTP response assessment combining transport, TLS, security headers, cookies, observed CORS policy, technology disclosure hints, HTML forms, resource references, and same-page input inventory.
+- Separate bounded SQL-injection diagnostic for explicitly authorized loopback or individual Web Security Academy training labs.
+- Findings tracker, review status, recurring-candidate tracking, scan coverage/history, JSON and CSV exports.
+- Local data storage. The source repository does not contain your findings or target data.
 
----
+**Coverage limitation:** All-in-one means all implemented observational checks, not all vulnerability classes. A candidate does not establish exploitability. The profile does not crawl linked pages, submit forms, run authenticated tests, validate CVEs, execute exploit chains, or guarantee detection of known or unknown vulnerabilities. Original Python modules are retained for controlled validation and are not enabled automatically in the desktop application.
 
-## 📦 Installation
+## Build on Windows 11
 
-### Kali Linux / Debian-based
+Prerequisites: Git, Node.js 24, and PowerShell.
 
-```bash
-# Clone the repository
-git clone https://github.com/yourusername/arabi-katha-scanner.git
-cd arabi-katha-scanner
+Clone the repository into your chosen development path, then run:
 
-# Run setup (as root)
-chmod +x setup.sh
-sudo bash setup.sh
+```powershell
+cd RASK\desktop
+.\Build-RASK.ps1 -Preview
+```
 
+To generate the Windows x64 installer:
 
+```powershell
+.\Build-RASK.ps1
+```
 
-#Manual Installation
+Installers are created under `desktop\release\`. Locally built installers are unsigned until release signing is configured. Use only software from a verified source; do not disable OS protections.
 
-# Install Python dependencies
-pip3 install requests beautifulsoup4
+## In-place updates
 
-# Install Kali tools (optional but recommended)
-sudo apt-get install subfinder nmap ffuf gobuster curl jq
+Use the same project checkout and installed application rather than deleting or replacing the source folder. Reviewed changes are merged into `main`. Retrieve them with:
 
-# Make scanner executable
-chmod +x scanner.py
+```powershell
+cd RASK\desktop
+.\Update-RASK.ps1 -Preview
+```
+
+Use `-Install` to build and open the new locally built installer after confirmation. The updater requires a clean checkout and only fast-forwards from the expected GitHub repository; it backs up workspace data before updating. Signed in-app release delivery is a future milestone.
+
+## Development
+
+`desktop/` contains the maintained Windows desktop application and automated tests. The original Python scripts, modules and payload files are preserved for audit and controlled lab testing. They are not invoked by the current desktop application. See [desktop/README.md](desktop/README.md) for assessment coverage and [desktop/VERIFICATION.md](desktop/VERIFICATION.md) for test results.
+
+Use this project only on systems you own or have explicitly been authorized to assess. Contributors must test in local fixtures or approved training labs, not unrelated production services.
+
+## License and attribution
+
+MIT (see [LICENSE](LICENSE)). Geographic land outlines derive from Natural Earth via world-atlas; see [desktop/assets/GEOGRAPHY-LICENSE.txt](desktop/assets/GEOGRAPHY-LICENSE.txt).
